@@ -1,0 +1,13 @@
+[project]
+name = "comfyui-prompt-prefetch"
+version = "0.1.0"
+description = "Generate a vision prompt for the next queued image while ComfyUI renders the current video."
+requires-python = ">=3.10"
+dependencies = ["Pillow>=9"]
+license = { text = "MIT" }
+
+[project.urls]
+Repository = "https://github.com/a-l-e-x-d-s-9/ComfyUI-Prompt-Prefetch"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

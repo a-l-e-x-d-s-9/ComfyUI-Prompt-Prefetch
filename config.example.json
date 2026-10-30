@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "default": {
+      "provider": "openai",
+      "base_url": "https://api.example.com/v1",
+      "api_key_env": "PREFETCH_LLM_API_KEY",
+      "timeout_seconds": 180,
+      "image_max_side": 1024
+    },
+    "mock": {
+      "provider": "mock",
+      "delay_seconds": 1.5
+    }
+  }
+}

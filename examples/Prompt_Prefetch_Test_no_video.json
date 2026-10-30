@@ -1,0 +1,3131 @@
+{
+  "id": "d92d7b78-16b2-4fe8-859e-382335737844",
+  "revision": 0,
+  "last_node_id": 327,
+  "last_link_id": 504,
+  "nodes": [
+    {
+      "id": 160,
+      "type": "FolderBatch Image Queue",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        726.875,
+        405.78125
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image_path",
+          "type": "STRING",
+          "links": [
+            286,
+            503
+          ]
+        },
+        {
+          "name": "file_name",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "image_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "progress",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "current_index",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "aux_id": "aiai-r/ComfyUI-FolderBatch",
+        "ver": "c3996145b17afbdca028647dcd76d4c4c91f7249",
+        "Node name for S&R": "FolderBatch Image Queue",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "",
+        "*.png;*.jpg;*.jpeg;*.webp;*.bmp",
+        0,
+        false,
+        "Random",
+        "A-Z",
+        1,
+        "fixed",
+        0,
+        true
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 161,
+      "type": "PreviewImage",
+      "pos": [
+        1040,
+        0
+      ],
+      "size": [
+        496.25,
+        621.40625
+      ],
+      "flags": {},
+      "order": 67,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 284
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.62",
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.1",
+          "input_ue_unconnectable": {}
+        }
+      }
+    },
+    {
+      "id": 162,
+      "type": "SetNode",
+      "pos": [
+        520,
+        400
+      ],
+      "size": [
+        231.5625,
+        93.921875
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "link": 285
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Set_source_image",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "source_image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "source_image"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 163,
+      "type": "FolderBatch Load Image",
+      "pos": [
+        520,
+        0
+      ],
+      "size": [
+        225,
+        101.875
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_path",
+          "type": "STRING",
+          "link": 286
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            284,
+            285
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "aux_id": "a-l-e-x-d-s-9/ComfyUI-FolderBatch",
+        "ver": "6d4d1b3655e9f2ac441cfe6f68ffd95d6d3b7098",
+        "Node name for S&R": "FolderBatch Load Image",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      }
+    },
+    {
+      "id": 170,
+      "type": "GetNode",
+      "pos": [
+        1040,
+        400
+      ],
+      "size": [
+        225,
+        85.9375
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            357
+          ]
+        }
+      ],
+      "title": "Get_source_image",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "source_image"
+      ],
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 179,
+      "type": "Seed",
+      "pos": [
+        0,
+        1100.0
+      ],
+      "size": [
+        385.9375,
+        172.65625
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "seed",
+          "type": "SEED",
+          "links": []
+        },
+        {
+          "name": "number",
+          "type": "NUMBER",
+          "links": null
+        },
+        {
+          "name": "float",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "int",
+          "type": "INT",
+          "links": [
+            313
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "was-node-suite-comfyui",
+        "ver": "ea935d1044ae5a26efa54ebeb18fe9020af49a45",
+        "Node name for S&R": "Seed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        1005276635788704,
+        "randomize"
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 193,
+      "type": "GetNode",
+      "pos": [
+        1040,
+        1100.0
+      ],
+      "size": [
+        225,
+        85.9375
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            359,
+            360
+          ]
+        }
+      ],
+      "title": "Get_prompt_seed",
+      "properties": {
+        "Node name for S&R": "GetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "prompt_seed"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 194,
+      "type": "SetNode",
+      "pos": [
+        520,
+        1100.0
+      ],
+      "size": [
+        225,
+        93.921875
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "link": 313
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "title": "Set_prompt_seed",
+      "properties": {
+        "Node name for S&R": "SetNode",
+        "aux_id": "kijai/ComfyUI-KJNodes",
+        "previousName": "prompt_seed",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "prompt_seed"
+      ],
+      "color": "#1b4669",
+      "bgcolor": "#29699c"
+    },
+    {
+      "id": 229,
+      "type": "08f7e8fe-f209-420b-8d44-c5d570a83519",
+      "pos": [
+        1560,
+        0
+      ],
+      "size": [
+        468.75,
+        173.90625
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "prompt_seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 359
+        },
+        {
+          "label": "mode_seed",
+          "name": "seed_1",
+          "type": "INT",
+          "widget": {
+            "name": "seed_1"
+          },
+          "link": 361
+        },
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 357
+        },
+        {
+          "name": "image_path",
+          "type": "STRING",
+          "link": 503
+        }
+      ],
+      "outputs": [
+        {
+          "label": "video_prompt",
+          "name": "response",
+          "type": "STRING",
+          "links": [
+            434
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "INT_1",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "INT_2",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.37.4",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        },
+        "previewExposures": []
+      },
+      "widgets_values": [
+        575241948,
+        179886347319825
+      ],
+      "title": "MOCK — no LLM API calls"
+    },
+    {
+      "id": 231,
+      "type": "Random Number",
+      "pos": [
+        1560,
+        1100.0
+      ],
+      "size": [
+        315.9375,
+        209.875
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": 360
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NUMBER",
+          "type": "NUMBER",
+          "links": null
+        },
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            361
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "was-node-suite-comfyui",
+        "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+        "Node name for S&R": "Random Number",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "integer",
+        -9223372036854776000,
+        9223372036854776000,
+        0,
+        "randomize"
+      ]
+    },
+    {
+      "id": 286,
+      "type": "Text Concatenate (JPS)",
+      "pos": [
+        2080,
+        0
+      ],
+      "size": [
+        225,
+        165.9375
+      ],
+      "flags": {},
+      "order": 80,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text1",
+          "shape": 7,
+          "type": "STRING",
+          "link": 438
+        },
+        {
+          "name": "text2",
+          "shape": 7,
+          "type": "STRING",
+          "link": 434
+        },
+        {
+          "name": "text3",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text4",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text5",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            493,
+            504
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI_JPS-Nodes",
+        "ver": "0e2a9aca02b17dde91577bfe4b65861df622dcaf",
+        "Node name for S&R": "Text Concatenate (JPS)",
+        "ue_properties": {
+          "version": "7.0.1",
+          "widget_ue_connectable": {
+            "delimiter": true
+          },
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "none"
+      ]
+    },
+    {
+      "id": 287,
+      "type": "Text Multiline",
+      "pos": [
+        1560,
+        400
+      ],
+      "size": [
+        530.4497766209021,
+        201.48274426299707
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            438
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "was-node-suite-comfyui",
+        "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+        "Node name for S&R": "Text Multiline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "Use <Picture 1> as the first frame and create a natural continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity. Illustrated style built from large, hard-edged color facets, like a low-poly sculpture painted flat.\n\n\n",
+        true
+      ]
+    },
+    {
+      "id": 325,
+      "type": "ShowText|pysssss",
+      "pos": [
+        0,
+        520.0
+      ],
+      "size": [
+        980,
+        500
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 86,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 493
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-custom-scripts",
+        "ver": "1.2.5",
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [],
+      "title": "Generated video prompt — response plus common instructions"
+    },
+    {
+      "id": 326,
+      "type": "NBPrefetchTestRender",
+      "pos": [
+        2600,
+        0
+      ],
+      "size": [
+        330,
+        100
+      ],
+      "flags": {},
+      "order": 99,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 504
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "NBPrefetchTestRender"
+      },
+      "widgets_values": [
+        5.0
+      ],
+      "title": "Simulated video render — no GPU model"
+    },
+    {
+      "id": 327,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        -250.0
+      ],
+      "size": [
+        980,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "title": "MOCK — no LLM API calls",
+      "widgets_values": [
+        "# MOCK — no LLM API calls\n\nThis workflow returns mock text. It does not contact an LLM.\n\nThe generated prompt appears in the large text display below the image controls after the response finishes. Video rendering is simulated; no video model is loaded."
+      ]
+    }
+  ],
+  "links": [
+    [
+      284,
+      163,
+      0,
+      161,
+      0,
+      "IMAGE"
+    ],
+    [
+      285,
+      163,
+      0,
+      162,
+      0,
+      "IMAGE"
+    ],
+    [
+      286,
+      160,
+      0,
+      163,
+      0,
+      "STRING"
+    ],
+    [
+      313,
+      179,
+      3,
+      194,
+      0,
+      "INT"
+    ],
+    [
+      357,
+      170,
+      0,
+      229,
+      2,
+      "IMAGE"
+    ],
+    [
+      359,
+      193,
+      0,
+      229,
+      0,
+      "INT"
+    ],
+    [
+      360,
+      193,
+      0,
+      231,
+      0,
+      "INT"
+    ],
+    [
+      361,
+      231,
+      2,
+      229,
+      1,
+      "INT"
+    ],
+    [
+      434,
+      229,
+      0,
+      286,
+      1,
+      "STRING"
+    ],
+    [
+      438,
+      287,
+      0,
+      286,
+      0,
+      "STRING"
+    ],
+    [
+      493,
+      286,
+      0,
+      325,
+      0,
+      "STRING"
+    ],
+    [
+      503,
+      160,
+      0,
+      229,
+      3,
+      "STRING"
+    ],
+    [
+      504,
+      286,
+      0,
+      326,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "08f7e8fe-f209-420b-8d44-c5d570a83519",
+        "version": 1,
+        "state": {
+          "lastGroupId": 11,
+          "lastNodeId": 336,
+          "lastLinkId": 502,
+          "lastRerouteId": 2
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Video prompt with background prefetch",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            5067.338507375646,
+            7282.249858658902,
+            128,
+            108
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            10090.12640519829,
+            7616.54534289126,
+            128,
+            128
+          ]
+        },
+        "inputs": [
+          {
+            "id": "7a5e9a6d-5ef5-42b2-95b9-7a7206416f30",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              70
+            ],
+            "label": "prompt_seed",
+            "pos": [
+              5171.338507375646,
+              7306.249858658902
+            ]
+          },
+          {
+            "id": "b205afe4-2b5d-4f94-8074-17248c30d387",
+            "name": "seed_1",
+            "type": "INT",
+            "linkIds": [
+              401
+            ],
+            "label": "mode_seed",
+            "pos": [
+              5171.338507375646,
+              7326.249858658902
+            ]
+          },
+          {
+            "id": "ae7ee19b-478c-4614-93f3-07ce3e01db42",
+            "name": "images",
+            "type": "IMAGE",
+            "linkIds": [
+              78
+            ],
+            "pos": [
+              5171.338507375646,
+              7346.249858658902
+            ]
+          },
+          {
+            "id": "9640ce70-4da0-4c8e-8d1a-ef5a29589216",
+            "name": "image_path",
+            "type": "STRING",
+            "linkIds": [
+              422
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "996771a3-f900-4421-bcb7-01932a95c351",
+            "name": "response",
+            "type": "STRING",
+            "linkIds": [
+              68
+            ],
+            "label": "video_prompt",
+            "pos": [
+              10114.12640519829,
+              7640.54534289126
+            ]
+          },
+          {
+            "id": "2d397787-100a-4631-9b77-5d8db17b1779",
+            "name": "INT",
+            "type": "INT",
+            "linkIds": [
+              369
+            ],
+            "pos": [
+              10114.12640519829,
+              7660.54534289126
+            ]
+          },
+          {
+            "id": "1340a8e9-e74d-43a0-814c-fc34fc86ecc2",
+            "name": "INT_1",
+            "type": "INT",
+            "linkIds": [
+              370
+            ],
+            "pos": [
+              10114.12640519829,
+              7680.54534289126
+            ]
+          },
+          {
+            "id": "6876459f-5487-4458-9717-49c8b8ace96b",
+            "name": "INT_2",
+            "type": "INT",
+            "linkIds": [
+              371
+            ],
+            "pos": [
+              10114.12640519829,
+              7700.54534289126
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 46,
+            "type": "CR Text Input Switch (4 way)",
+            "pos": [
+              6866.845815672491,
+              8662.045031349666
+            ],
+            "size": [
+              312.65625,
+              145.9375
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text1",
+                "name": "text1",
+                "shape": 7,
+                "type": "STRING",
+                "link": 40
+              },
+              {
+                "localized_name": "text2",
+                "name": "text2",
+                "shape": 7,
+                "type": "STRING",
+                "link": 41
+              },
+              {
+                "localized_name": "text3",
+                "name": "text3",
+                "shape": 7,
+                "type": "STRING",
+                "link": 42
+              },
+              {
+                "localized_name": "text4",
+                "name": "text4",
+                "shape": 7,
+                "type": "STRING",
+                "link": 43
+              },
+              {
+                "localized_name": "Input",
+                "name": "Input",
+                "type": "INT",
+                "widget": {
+                  "name": "Input"
+                },
+                "link": 44
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  56
+                ]
+              },
+              {
+                "localized_name": "show_help",
+                "name": "show_help",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+              "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+              "Node name for S&R": "CR Text Input Switch (4 way)",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              1
+            ]
+          },
+          {
+            "id": 47,
+            "type": "ShowText|pysssss",
+            "pos": [
+              7672.296428462108,
+              7560.398045042113
+            ],
+            "size": [
+              455.78125,
+              570.625
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "link": 45
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "shape": 6,
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfyui-custom-scripts",
+              "ver": "1.2.5",
+              "Node name for S&R": "ShowText|pysssss",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": []
+          },
+          {
+            "id": 48,
+            "type": "Random Number",
+            "pos": [
+              6987.3629420690795,
+              7801.560178351008
+            ],
+            "size": [
+              270,
+              209.875
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 419
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  57,
+                  371
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              1,
+              4,
+              669723380992674,
+              "randomize"
+            ]
+          },
+          {
+            "id": 49,
+            "type": "Random Number",
+            "pos": [
+              6552.437514923009,
+              8833.07718418783
+            ],
+            "size": [
+              270,
+              209.875
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 405
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  44,
+                  370
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              1,
+              4,
+              791633093925073,
+              "randomize"
+            ]
+          },
+          {
+            "id": 50,
+            "type": "NBPromptPrefetch",
+            "pos": [
+              8158.392855469669,
+              6692.021908026584
+            ],
+            "size": [
+              704.84375,
+              716
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "showAdvanced": false,
+            "inputs": [
+              {
+                "name": "image_path",
+                "type": "STRING",
+                "link": 422
+              },
+              {
+                "localized_name": "user_input",
+                "name": "user_input",
+                "type": "STRING",
+                "widget": {
+                  "name": "user_input"
+                },
+                "link": 47
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 70
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "response",
+                "name": "response",
+                "type": "STRING",
+                "links": [
+                  61,
+                  68
+                ]
+              },
+              {
+                "localized_name": "thinking",
+                "name": "thinking",
+                "type": "STRING",
+                "links": [
+                  60
+                ]
+              },
+              {
+                "localized_name": "success",
+                "name": "success",
+                "type": "BOOLEAN",
+                "links": [
+                  59
+                ]
+              },
+              {
+                "localized_name": "status",
+                "name": "status",
+                "type": "STRING",
+                "links": [
+                  53
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "NBPromptPrefetch"
+            },
+            "widgets_values": [
+              "mock",
+              "test-model",
+              "You create concise prompts for 7-second video clips based on an input image.\n\nUse <Picture 1> as the first frame and preserve the character, clothing, environment, lighting, and overall visual identity. Build a short, coherent scene that naturally develops from what is visible in the image. Favor clear actions, expressions, gestures, interactions, and natural movement that can realistically happen within 7 seconds. Avoid drastic scene changes unless specifically requested.\n\nDo not include technical video-generation settings.\n\nUse exactly this format:\n\n[Shot 1]\nDescribe the complete visual action and progression of the shot.\n\nDialogue:\nWrite any spoken dialogue. Keep it short and natural enough to fit the scene. If no dialogue is appropriate, write \"None.\"",
+              "Use the attached image as first image for a video, describe a interesting scenario for the video, but the changes should not be larger, and we need to stay in the same environment. Make it interesting and attractive, relatable, flirting, sexy. Specify what she is saying to the viewer. Viewer is her boyfriend that she loving and want to please. ",
+              1.5,
+              "default",
+              0,
+              1,
+              575241948,
+              "randomize",
+              2
+            ],
+            "title": "Prefetched LLM Prompt (one queued job ahead)"
+          },
+          {
+            "id": 51,
+            "type": "Random Number",
+            "pos": [
+              6513.542145438157,
+              7695.608869198028
+            ],
+            "size": [
+              270,
+              209.875
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 404
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  52,
+                  369
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              1,
+              4,
+              179886347319825,
+              "randomize"
+            ]
+          },
+          {
+            "id": 52,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5707.07305542894,
+              9038.848897566622
+            ],
+            "size": [
+              875.9375,
+              246.71875
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  42
+                ]
+              }
+            ],
+            "title": "7. Emotional / Relatable",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nCreate a small, relatable human moment built around one clear emotion, such as excitement, embarrassment, relief, nervousness, disappointment, affection, curiosity, pride, frustration, or vulnerability.\n\nGive her a specific reason to feel that emotion and let it develop visibly through her expression, posture, gestures, movement, and interaction with the viewer or environment.\n\nAvoid making the scene only a facial-expression showcase. Include a small action, decision, mistake, discovery, or interaction that causes the emotional change.\n\nBuild toward a recognizable emotional payoff that feels spontaneous and believable rather than overly dramatic.\n\nInclude a short, natural line if it helps reveal what she is feeling or why."
+            ]
+          },
+          {
+            "id": 53,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5700.579575302347,
+              9313.556953435425
+            ],
+            "size": [
+              912.34375,
+              213.125
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  43
+                ]
+              }
+            ],
+            "title": "8. Confident / Stylish",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nCreate a stylish mini-scene where she behaves with clear confidence, purpose, and personality. Give her a simple intention, such as making an entrance, showing something off, completing a task, responding to a challenge, taking control of the situation, or deliberately drawing the viewer's attention.\n\nUse purposeful movement, expressive posture, interaction with nearby objects or the environment, and a clear visual rhythm. Avoid a sequence that is only walking, posing, or staring confidently at the camera.\n\nLet the scene build toward a memorable finishing action, gesture, reveal, turn, or look that feels like the payoff of what she has been doing.\n\nKeep the confidence natural, charismatic, and visually readable within 7 seconds.\n\nInclude a short confident, playful, or self-assured line that directly relates to the action."
+            ]
+          },
+          {
+            "id": 54,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5696.005223829126,
+              8778.067624223151
+            ],
+            "size": [
+              862.8125,
+              221.71875
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  41
+                ]
+              }
+            ],
+            "title": "6. Mysterious / Suspenseful",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nCreate a short mysterious scenario built around curiosity and discovery. Give her something specific to notice, hear, uncover, investigate, hide, recognize, or react to within the existing environment.\n\nBegin subtly and let her attention shift toward the source of the mystery. Use changes in expression, cautious movement, environmental interaction, and visual clues to build tension without introducing too many unrelated elements.\n\nAvoid explaining everything immediately. The scene should end with an intriguing discovery, strange reaction, partial reveal, or unresolved visual beat that makes the viewer want to know more.\n\nKeep the mystery easy to understand visually within 7 seconds.\n\nInclude a short line only if it deepens the mystery, reveals character, or reacts naturally to what she notices."
+            ]
+          },
+          {
+            "id": 55,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5713.856075510902,
+              8520.194638556271
+            ],
+            "size": [
+              862.8125,
+              232.5
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  40
+                ]
+              }
+            ],
+            "title": "5. Seductive / Teasing",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nShe is interacting directly with the viewer, who is someone she is attracted to. Create a confident, playful, sensual mini-scene with clear progression rather than simply having her pose attractively.\n\nGive her a teasing intention, such as testing his reaction, deliberately getting his attention, challenging him, making him curious, inviting him closer, or playfully withholding something.\n\nUse expressive eye contact, subtle changes in posture, controlled movement, facial expressions, small gestures, and interaction with the environment when appropriate. Keep the sensuality suggestive and non-explicit.\n\nBuild toward a memorable teasing gesture, reaction, or final look that feels earned by the preceding action.\n\nInclude a short flirtatious line that directly relates to the tease or action."
+            ]
+          },
+          {
+            "id": 56,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5721.95110125044,
+              7619.721083870657
+            ],
+            "size": [
+              770.9375,
+              278.90625
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  49
+                ]
+              }
+            ],
+            "title": "2. Surprising / Unexpected",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nBegin with an ordinary, believable continuation, then gradually build toward one clear unexpected event, reveal, reaction, or reversal. The surprise should feel connected to something already visible or to an action she performs, rather than appearing randomly.\n\nGive her a simple intention at the start, such as showing something, reaching for something, making a claim, preparing an action, or reacting to the viewer. Let that intention develop into an unforeseen result.\n\nAvoid making the whole clip surprising from the first moment. The contrast between the normal beginning and the unexpected payoff should make the ending stronger.\n\nInclude a short natural line if dialogue helps set up, trigger, or react to the surprise."
+            ]
+          },
+          {
+            "id": 57,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5715.079527240323,
+              7920.472653824519
+            ],
+            "size": [
+              791.40625,
+              250.3125
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  50
+                ]
+              }
+            ],
+            "title": "3. Action / Energetic",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nCreate a short action-oriented scenario with a clear physical objective. Give her something immediate to do, avoid, catch, reach, throw, activate, follow, defend against, or react to.\n\nBuild the movement progressively from the starting pose instead of beginning with disconnected action. Use strong body movement, environmental interaction, quick reactions, and visible cause-and-effect. Keep the action readable and realistic enough to fit within 7 seconds.\n\nAvoid random fighting or movement with no purpose. The action should have a simple reason and end on a strong visual moment, successful move, close call, reveal, or reaction.\n\nInclude a short line, command, warning, challenge, or exclamation if it naturally fits the action."
+            ]
+          },
+          {
+            "id": 58,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5715.077240484669,
+              8209.461430988282
+            ],
+            "size": [
+              825.9375,
+              277.65625
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  51
+                ]
+              }
+            ],
+            "title": "4. Romantic / Tender",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nShe is interacting directly with the viewer, who is her boyfriend. Create a warm, intimate mini-scene with clear emotional progression rather than simply having her smile or look affectionately at the camera.\n\nGive her a small romantic intention, such as reassuring him, showing affection, inviting him closer, sharing something personal, surprising him gently, or doing something thoughtful for him.\n\nUse soft eye contact, subtle facial changes, natural body movement, affectionate gestures, and interaction with nearby objects or the environment when appropriate. Let the moment build toward one memorable romantic gesture or emotional payoff.\n\nKeep the scene sincere, personal, and visually understandable within 7 seconds.\n\nInclude a short affectionate line that directly relates to what she is doing or feeling.\n\n"
+            ]
+          },
+          {
+            "id": 59,
+            "type": "CR Text Input Switch (4 way)",
+            "pos": [
+              6845.100788115171,
+              7559.1395656813065
+            ],
+            "size": [
+              312.65625,
+              145.9375
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text1",
+                "name": "text1",
+                "shape": 7,
+                "type": "STRING",
+                "link": 48
+              },
+              {
+                "localized_name": "text2",
+                "name": "text2",
+                "shape": 7,
+                "type": "STRING",
+                "link": 49
+              },
+              {
+                "localized_name": "text3",
+                "name": "text3",
+                "shape": 7,
+                "type": "STRING",
+                "link": 50
+              },
+              {
+                "localized_name": "text4",
+                "name": "text4",
+                "shape": 7,
+                "type": "STRING",
+                "link": 51
+              },
+              {
+                "localized_name": "Input",
+                "name": "Input",
+                "type": "INT",
+                "widget": {
+                  "name": "Input"
+                },
+                "link": 52
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  55
+                ]
+              },
+              {
+                "localized_name": "show_help",
+                "name": "show_help",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+              "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+              "Node name for S&R": "CR Text Input Switch (4 way)",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              1
+            ]
+          },
+          {
+            "id": 60,
+            "type": "ShowText|pysssss",
+            "pos": [
+              9136.637271127098,
+              7511.562557797934
+            ],
+            "size": [
+              225,
+              140.625
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "link": 53
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "shape": 6,
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfyui-custom-scripts",
+              "ver": "1.2.5",
+              "Node name for S&R": "ShowText|pysssss",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": []
+          },
+          {
+            "id": 61,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5721.154372074707,
+              7274.887863732035
+            ],
+            "size": [
+              760.9375,
+              298.28125
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  48
+                ]
+              }
+            ],
+            "title": "1. Funny / Playful",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity.\n\nCreate a short comedic scenario with clear progression. Begin naturally from what is already happening in the image, introduce a small mistake, awkward moment, misunderstanding, playful action, or unexpected problem, and build toward a funny visual payoff. Avoid relying only on exaggerated facial expressions or static posing.\n\nGive her a clear reason for what she is doing, and let her physically interact with the viewer, a nearby object, or the environment when appropriate. Her reaction should feel spontaneous and expressive, with good comedic timing.\n\nKeep the humor light, charming, and visually understandable within 7 seconds. Prefer one coherent joke or situation over several unrelated gags.\n\nInclude a short, witty or playful line that directly relates to what happens in the scene."
+            ]
+          },
+          {
+            "id": 62,
+            "type": "CR Text Input Switch (4 way)",
+            "pos": [
+              7317.496742095302,
+              7450.573272568792
+            ],
+            "size": [
+              312.65625,
+              145.9375
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text1",
+                "name": "text1",
+                "shape": 7,
+                "type": "STRING",
+                "link": 54
+              },
+              {
+                "localized_name": "text2",
+                "name": "text2",
+                "shape": 7,
+                "type": "STRING",
+                "link": 55
+              },
+              {
+                "localized_name": "text3",
+                "name": "text3",
+                "shape": 7,
+                "type": "STRING",
+                "link": 56
+              },
+              {
+                "localized_name": "text4",
+                "name": "text4",
+                "shape": 7,
+                "type": "STRING",
+                "link": 421
+              },
+              {
+                "localized_name": "Input",
+                "name": "Input",
+                "type": "INT",
+                "widget": {
+                  "name": "Input"
+                },
+                "link": 57
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  45,
+                  47
+                ]
+              },
+              {
+                "localized_name": "show_help",
+                "name": "show_help",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+              "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+              "Node name for S&R": "CR Text Input Switch (4 way)",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              1
+            ]
+          },
+          {
+            "id": 63,
+            "type": "ShowText|pysssss",
+            "pos": [
+              9381.917974256789,
+              7292.072624410825
+            ],
+            "size": [
+              225,
+              140.625
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "link": 58
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "shape": 6,
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfyui-custom-scripts",
+              "ver": "1.2.5",
+              "Node name for S&R": "ShowText|pysssss",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": []
+          },
+          {
+            "id": 64,
+            "type": "Boolean To Text",
+            "pos": [
+              9045.838188282945,
+              7357.281024577835
+            ],
+            "size": [
+              270,
+              85.9375
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "boolean",
+                "name": "boolean",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "boolean"
+                },
+                "link": 59
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  58
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Boolean To Text",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              false
+            ]
+          },
+          {
+            "id": 65,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              6536.758421202831,
+              6979.936499198431
+            ],
+            "size": [
+              682.65625,
+              430.9375
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  54
+                ]
+              }
+            ],
+            "title": "default - flirty romantic",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame and create a natural 7-second continuation of the scene. Preserve the same character, clothing, environment, lighting, and general visual identity. Do not introduce major location changes or unrelated elements.\n\nCreate a short scenario with clear progression: begin naturally from the pose and situation in the image, develop through several visible actions or reactions, and finish with a memorable final moment. Avoid a mostly static sequence of posing, smiling, or staring at the camera.\n\nShe is interacting directly with the viewer, who is her boyfriend. Make the scene attractive, affectionate, playful, flirtatious, and slightly sensual without becoming explicit. Use expressive eye contact, facial expressions, natural body movement, gestures, and interaction with nearby objects or the environment when appropriate.\n\nGive her a small motivation or intention during the scene—for example teasing him, showing him something, inviting him closer, surprising him, reacting to something, making a playful request, or doing something specifically for him.\n\nMovement should be visually clear and realistic enough to happen within 7 seconds. Prefer one coherent mini-scene over several unrelated ideas. Small surprising or spontaneous details are encouraged when they fit the existing setting.\n\nInclude a short, natural line she says directly to the viewer. The dialogue should fit comfortably within the clip and relate to what she is doing rather than being generic."
+            ]
+          },
+          {
+            "id": 67,
+            "type": "ShowText|pysssss",
+            "pos": [
+              9049.951334899843,
+              6947.178273315176
+            ],
+            "size": [
+              852.65625,
+              290.625
+            ],
+            "flags": {},
+            "order": 24,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "link": 60
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "shape": 6,
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfyui-custom-scripts",
+              "ver": "1.2.5",
+              "Node name for S&R": "ShowText|pysssss",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": []
+          },
+          {
+            "id": 68,
+            "type": "ShowText|pysssss",
+            "pos": [
+              8892.132515517169,
+              6561.08102139748
+            ],
+            "size": [
+              616.25,
+              298.59375
+            ],
+            "flags": {},
+            "order": 25,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "link": 61
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "shape": 6,
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfyui-custom-scripts",
+              "ver": "1.2.5",
+              "Node name for S&R": "ShowText|pysssss",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": []
+          },
+          {
+            "id": 71,
+            "type": "PreviewImage",
+            "pos": [
+              7582.41102501539,
+              6923.4603429630115
+            ],
+            "size": [
+              309.53125,
+              324.84375
+            ],
+            "flags": {},
+            "order": 26,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 78
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "links": []
+              }
+            ],
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PreviewImage",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            }
+          },
+          {
+            "id": 261,
+            "type": "Random Number",
+            "pos": [
+              5341.718426259152,
+              7463.45304285341
+            ],
+            "size": [
+              326.5625,
+              216.71875
+            ],
+            "flags": {},
+            "order": 27,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 401
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  402,
+                  404
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              -9223372036854776000,
+              9223372036854776000,
+              0,
+              "randomize"
+            ]
+          },
+          {
+            "id": 262,
+            "type": "Random Number",
+            "pos": [
+              5355.906095731904,
+              7748.019108622824
+            ],
+            "size": [
+              326.5625,
+              216.71875
+            ],
+            "flags": {},
+            "order": 28,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 402
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  403,
+                  405
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              -9223372036854776000,
+              9223372036854776000,
+              0,
+              "randomize"
+            ]
+          },
+          {
+            "id": 263,
+            "type": "Random Number",
+            "pos": [
+              5354.365315851827,
+              8034.614769911656
+            ],
+            "size": [
+              326.5625,
+              216.71875
+            ],
+            "flags": {},
+            "order": 29,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 403
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  418,
+                  420
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              -9223372036854776000,
+              9223372036854776000,
+              0,
+              "randomize"
+            ]
+          },
+          {
+            "id": 264,
+            "type": "Random Number",
+            "pos": [
+              6541.578111657441,
+              9942.875588301462
+            ],
+            "size": [
+              270,
+              209.875
+            ],
+            "flags": {},
+            "order": 30,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 420
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  417
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              1,
+              4,
+              791633093925073,
+              "randomize"
+            ]
+          },
+          {
+            "id": 265,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5777.137752817985,
+              10148.647301680254
+            ],
+            "size": [
+              622.5,
+              211.09375
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  415
+                ]
+              }
+            ],
+            "title": "Challenge / Bet / Consequence",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame. Create a continuation built around a playful challenge, bet, game, dare, or promise involving the viewer.\n\nShe briefly explains the result or consequence and then carries it out. Her action should cause or involve a surprising change in the surrounding environment rather than being only a pose or facial reaction.\n\nThe consequence can be funny, embarrassing, romantic, theatrical, or unusual, but should remain lighthearted. Use the existing environment creatively and make the background reaction an important part of the payoff.\n\nInclude a short line explaining what happened or what she now has to do."
+            ]
+          },
+          {
+            "id": 266,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5779.515619569439,
+              10423.355357549057
+            ],
+            "size": [
+              622.5,
+              211.09375
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  416
+                ]
+              }
+            ],
+            "title": "Surreal / Impossible World",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame. Create a surreal continuation where the familiar background suddenly begins behaving in an impossible but visually fascinating way.\n\nKeep the character mostly grounded and recognizable while one major feature of the environment changes unexpectedly: gravity may behave strangely, distant objects may move impossibly, the landscape may rearrange itself, reflections may come alive, the sky may reveal something extraordinary, or ordinary surroundings may briefly follow dreamlike rules.\n\nBuild from normality into one clear surreal event rather than changing everything at once. Have her actively notice, interact with, or respond to the phenomenon.\n\nInclude a short line that makes her reaction feel natural and adds personality."
+            ]
+          },
+          {
+            "id": 267,
+            "type": "CR Text Input Switch (4 way)",
+            "pos": [
+              6855.986412406923,
+              9771.843435463297
+            ],
+            "size": [
+              312.65625,
+              145.9375
+            ],
+            "flags": {},
+            "order": 31,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "text1",
+                "name": "text1",
+                "shape": 7,
+                "type": "STRING",
+                "link": 413
+              },
+              {
+                "localized_name": "text2",
+                "name": "text2",
+                "shape": 7,
+                "type": "STRING",
+                "link": 414
+              },
+              {
+                "localized_name": "text3",
+                "name": "text3",
+                "shape": 7,
+                "type": "STRING",
+                "link": 415
+              },
+              {
+                "localized_name": "text4",
+                "name": "text4",
+                "shape": 7,
+                "type": "STRING",
+                "link": 416
+              },
+              {
+                "localized_name": "Input",
+                "name": "Input",
+                "type": "INT",
+                "widget": {
+                  "name": "Input"
+                },
+                "link": 417
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  421
+                ]
+              },
+              {
+                "localized_name": "show_help",
+                "name": "show_help",
+                "type": "STRING",
+                "links": null
+              }
+            ],
+            "properties": {
+              "cnr_id": "ComfyUI_Comfyroll_CustomNodes",
+              "ver": "d78b780ae43fcf8c6b7c6505e6ffb4584281ceca",
+              "Node name for S&R": "CR Text Input Switch (4 way)",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              1
+            ]
+          },
+          {
+            "id": 268,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5767.259938047418,
+              9891.436198673138
+            ],
+            "size": [
+              622.5,
+              211.09375
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  414
+                ]
+              }
+            ],
+            "title": "Playful Chaos / Spectacle",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame. Create a playful and surprising continuation where a simple action by the character unexpectedly causes a much larger event in the background.\n\nStart with a small believable action involving an object, gesture, throw, button, signal, or interaction with the environment. Let it trigger an exaggerated but visually coherent chain reaction behind her, such as a colorful spectacle, sudden celebration, unusual environmental reaction, or harmless chaos.\n\nThe contrast between her simple action and the unexpectedly large result should make the scene entertaining. Let her notice and react to what she caused.\n\nInclude a short playful or amused line."
+            ]
+          },
+          {
+            "id": 269,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              5767.259938047418,
+              9634.753349684119
+            ],
+            "size": [
+              622.5,
+              211.09375
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  413
+                ]
+              }
+            ],
+            "title": "Magical / Reality-Bending",
+            "properties": {
+              "cnr_id": "comfy-core",
+              "ver": "0.37.4",
+              "Node name for S&R": "PrimitiveStringMultiline",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "Use <Picture 1> as the first frame. Create a magical continuation where the character deliberately causes an unexpected transformation or supernatural event in the surrounding environment.\n\nBegin with the original scene looking normal. Through a gesture, spoken phrase, touch, or interaction with something already present, she triggers a visually striking change in the background. The effect can involve the sky, weather, light, plants, objects, architecture, particles, or another environmental element.\n\nMake the transformation surprising, beautiful, and clearly connected to something she does. Preserve the character and recognizable location beneath the effect.\n\nInclude a short line that naturally leads into or reacts to what happens."
+            ]
+          },
+          {
+            "id": 270,
+            "type": "Random Number",
+            "pos": [
+              5353.079312507846,
+              8320.372250330369
+            ],
+            "size": [
+              326.5625,
+              216.71875
+            ],
+            "flags": {},
+            "order": 32,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 418
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NUMBER",
+                "name": "NUMBER",
+                "type": "NUMBER",
+                "links": null
+              },
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  419
+                ]
+              }
+            ],
+            "properties": {
+              "cnr_id": "was-node-suite-comfyui",
+              "ver": "8f80db30a0acc7cfbd5c5a87fe40463c47a393e9",
+              "Node name for S&R": "Random Number",
+              "ue_properties": {
+                "widget_ue_connectable": {},
+                "input_ue_unconnectable": {},
+                "version": "7.8"
+              }
+            },
+            "widgets_values": [
+              "integer",
+              -9223372036854776000,
+              9223372036854776000,
+              0,
+              "randomize"
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 40,
+            "origin_id": 55,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 41,
+            "origin_id": 54,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 42,
+            "origin_id": 52,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 43,
+            "origin_id": 53,
+            "origin_slot": 0,
+            "target_id": 46,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 44,
+            "origin_id": 49,
+            "origin_slot": 2,
+            "target_id": 46,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 45,
+            "origin_id": 62,
+            "origin_slot": 0,
+            "target_id": 47,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 48,
+            "origin_id": 61,
+            "origin_slot": 0,
+            "target_id": 59,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 49,
+            "origin_id": 56,
+            "origin_slot": 0,
+            "target_id": 59,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 50,
+            "origin_id": 57,
+            "origin_slot": 0,
+            "target_id": 59,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 51,
+            "origin_id": 58,
+            "origin_slot": 0,
+            "target_id": 59,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 52,
+            "origin_id": 51,
+            "origin_slot": 2,
+            "target_id": 59,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 53,
+            "origin_id": 50,
+            "origin_slot": 3,
+            "target_id": 60,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 54,
+            "origin_id": 65,
+            "origin_slot": 0,
+            "target_id": 62,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 55,
+            "origin_id": 59,
+            "origin_slot": 0,
+            "target_id": 62,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 56,
+            "origin_id": 46,
+            "origin_slot": 0,
+            "target_id": 62,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 57,
+            "origin_id": 48,
+            "origin_slot": 2,
+            "target_id": 62,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 58,
+            "origin_id": 64,
+            "origin_slot": 0,
+            "target_id": 63,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 59,
+            "origin_id": 50,
+            "origin_slot": 2,
+            "target_id": 64,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 60,
+            "origin_id": 50,
+            "origin_slot": 1,
+            "target_id": 67,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 61,
+            "origin_id": 50,
+            "origin_slot": 0,
+            "target_id": 68,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 68,
+            "origin_id": 50,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 78,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 71,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 369,
+            "origin_id": 51,
+            "origin_slot": 2,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 370,
+            "origin_id": 49,
+            "origin_slot": 2,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 371,
+            "origin_id": 48,
+            "origin_slot": 2,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 401,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 261,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 402,
+            "origin_id": 261,
+            "origin_slot": 2,
+            "target_id": 262,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 403,
+            "origin_id": 262,
+            "origin_slot": 2,
+            "target_id": 263,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 404,
+            "origin_id": 261,
+            "origin_slot": 2,
+            "target_id": 51,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 405,
+            "origin_id": 262,
+            "origin_slot": 2,
+            "target_id": 49,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 413,
+            "origin_id": 269,
+            "origin_slot": 0,
+            "target_id": 267,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 414,
+            "origin_id": 268,
+            "origin_slot": 0,
+            "target_id": 267,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 415,
+            "origin_id": 265,
+            "origin_slot": 0,
+            "target_id": 267,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 416,
+            "origin_id": 266,
+            "origin_slot": 0,
+            "target_id": 267,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 417,
+            "origin_id": 264,
+            "origin_slot": 2,
+            "target_id": 267,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 418,
+            "origin_id": 263,
+            "origin_slot": 2,
+            "target_id": 270,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 419,
+            "origin_id": 270,
+            "origin_slot": 2,
+            "target_id": 48,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 420,
+            "origin_id": 263,
+            "origin_slot": 2,
+            "target_id": 264,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 421,
+            "origin_id": 267,
+            "origin_slot": 0,
+            "target_id": 62,
+            "target_slot": 3,
+            "type": "STRING"
+          },
+          {
+            "id": 47,
+            "origin_id": 62,
+            "origin_slot": 0,
+            "target_id": 50,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 70,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 50,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 422,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 50,
+            "target_slot": 0,
+            "type": "STRING"
+          }
+        ],
+        "extra": {
+          "ue_links": [],
+          "links_added_by_ue": []
+        }
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "frontendVersion": "1.55.17",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "ds": {
+      "scale": 0.5,
+      "offset": [
+        50,
+        300
+      ]
+    }
+  },
+  "version": 0.4
+}

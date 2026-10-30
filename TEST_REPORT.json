@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-30",
+  "device": "NVIDIA GeForce RTX 2080, 8 GB",
+  "comfyui_revision": "c9ea36b9d2140c89b2ef84f93f428df474e72ba5",
+  "video_generation": "Skipped; five-second CPU simulation used.",
+  "unit_tests": {
+    "passed": 14,
+    "covers": [
+      "One-job prefetch bound",
+      "10,000 pending jobs cause no upfront API calls",
+      "Cancellation",
+      "Actual queue priority",
+      "Unrelated workflows",
+      "Unreachable prompt nodes",
+      "Seeded selection and image-list snapshot",
+      "Changed images",
+      "Credential-safe errors",
+      "Cancellation prevents retries"
+    ]
+  },
+  "mock_api_integration": {
+    "jobs_queued": 5,
+    "jobs_completed": 2,
+    "remaining_test_jobs_removed": 3,
+    "api_attempts": 2,
+    "next_request_started_during_current_render": true
+  },
+  "real_api_integration": {
+    "jobs_queued": 2,
+    "jobs_completed": 2,
+    "api_attempts": 2,
+    "inputs": "Generated solid-color images only",
+    "next_request_started_during_current_render": true,
+    "image_description_correct": true
+  },
+  "browser_integration": {
+    "production_workflow_loaded": true,
+    "production_workflow_serialized": true,
+    "missing_nodes": 0,
+    "original_prompt_selection_graph_executed": true,
+    "folderbatch_queue_all": true,
+    "sort": "Random, fixed seed",
+    "mock_jobs_completed": 5,
+    "mock_api_attempts": 5
+  },
+  "privacy": {
+    "credentials_copied_to_source": false,
+    "private_endpoint_in_shared_workflow": false,
+    "local_image_folders_in_shared_workflow": false
+  },
+  "installed_original_workflow_integration": {
+    "passed": true,
+    "source": "current installed original MiniMax workflow",
+    "real_api_calls": 2,
+    "completed_jobs": 2,
+    "next_request_overlapped_render": true,
+    "overlap_seconds": 15.0,
+    "second_request_seconds": 26.06,
+    "video_generation": false
+  }
+}
