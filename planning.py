@@ -1,34 +1,27 @@
 """Resolve only file selection and the small, CPU-only prompt selection graph."""
 
 import copy
-import glob
 import json
 import os
 from pathlib import Path
 import random
-import re
 import uuid
 
 PROMPT_NODE = "NBPromptPrefetch"
 IMAGE_NODE = "NBResolvedImageQueue"
 
 
-def image_files(settings):
+def image_files(settings, scan_images):
     folder = settings["folder"]
     if not folder.strip():
         raise ValueError("Set the FolderBatch image folder before queueing.")
-    patterns = re.split(r"[;,\n]+", settings.get("extension", "*.png;*.jpg;*.jpeg;*.webp;*.bmp"))
-    files = sorted({os.path.abspath(p) for pattern in patterns if pattern.strip()
-                    for p in glob.glob(os.path.join(folder, pattern.strip())) if os.path.isfile(p)})
-    order = settings.get("sort_by", "Name")
-    if order == "Name":
-        files.sort(key=os.path.basename)
-    elif order == "Date":
-        files.sort(key=os.path.getmtime)
-    elif order == "Random":
-        random.Random(settings.get("seed", 0)).shuffle(files)
-    if settings.get("order_by", "A-Z") == "Z-A":
-        files.reverse()
+    files = scan_images(
+        folder,
+        settings.get("extension", "*.png;*.jpg;*.jpeg;*.webp;*.bmp"),
+        settings.get("sort_by", "Name"),
+        settings.get("order_by", "A-Z"),
+        settings.get("seed", 0),
+    )
     limit = max(0, int(settings.get("image_limit", 0)))
     return files[:limit] if limit else files
 
@@ -93,7 +86,8 @@ class SelectionGraph:
 
 
 class Planner:
-    def __init__(self):
+    def __init__(self, scan_images):
+        self.scan_images = scan_images
         self.snapshots = {}
 
     def prepare(self, graph, batch_key, live_paths):
@@ -118,7 +112,7 @@ class Planner:
                     ("folder", "extension", "sort_by", "order_by", "seed", "image_limit")}], sort_keys=True)
                 snapshot = self.snapshots.get(signature)
                 if snapshot is None or not set(snapshot).intersection(live_paths):
-                    snapshot = image_files(settings)
+                    snapshot = image_files(settings, self.scan_images)
                     self.snapshots[signature] = snapshot
                 if not snapshot:
                     raise ValueError("No images match the selected folder and extensions.")

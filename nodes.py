@@ -1,9 +1,11 @@
 import json
 from pathlib import Path
+import sys
 import time
 
 from aiohttp import web
 import comfy.model_management
+import nodes as comfy_nodes
 from server import PromptServer
 
 from .planning import IMAGE_NODE, PROMPT_NODE, Planner, fingerprint, request_from_graph
@@ -11,8 +13,18 @@ from .provider import generate
 from .worker import PrefetchWorker
 
 
+def scan_folderbatch_images(folder, extension, sort_by, order_by, seed):
+    # Resolve the registered node when a prompt arrives, after custom node loading.
+    queue_node = comfy_nodes.NODE_CLASS_MAPPINGS.get("FolderBatch Image Queue")
+    folderbatch = sys.modules.get(queue_node.__module__) if queue_node else None
+    scan_images = getattr(folderbatch, "get_files", None)
+    if scan_images is None:
+        raise ValueError("Install or update ComfyUI-FolderBatch to use its Image Queue with Prompt Prefetch.")
+    return scan_images(folder, extension, sort_by, order_by, seed)
+
+
 server = PromptServer.instance
-planner = Planner()
+planner = Planner(scan_folderbatch_images)
 worker = PrefetchWorker(server.prompt_queue.get_current_queue_volatile, generate)
 
 
