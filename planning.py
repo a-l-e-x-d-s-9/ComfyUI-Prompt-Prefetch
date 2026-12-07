@@ -8,22 +8,10 @@ import random
 import uuid
 
 PROMPT_NODE = "NBPromptPrefetch"
-IMAGE_NODE = "NBResolvedImageQueue"
 
 
-def image_files(settings, scan_images):
-    folder = settings["folder"]
-    if not folder.strip():
-        raise ValueError("Set the FolderBatch image folder before queueing.")
-    files = scan_images(
-        folder,
-        settings.get("extension", "*.png;*.jpg;*.jpeg;*.webp;*.bmp"),
-        settings.get("sort_by", "Name"),
-        settings.get("order_by", "A-Z"),
-        settings.get("seed", 0),
-    )
-    limit = max(0, int(settings.get("image_limit", 0)))
-    return files[:limit] if limit else files
+class PlanningError(ValueError):
+    """An actionable preparation error safe to show in execution history."""
 
 
 def fingerprint(path):
@@ -34,8 +22,9 @@ def fingerprint(path):
 class SelectionGraph:
     """No arbitrary node execution, GPU access, global RNG changes or API calls."""
 
-    def __init__(self, graph):
+    def __init__(self, graph, queued_outputs=None):
         self.graph = graph
+        self.queued_outputs = queued_outputs
         self.cache = {}
         self.visiting = set()
 
@@ -74,23 +63,22 @@ class SelectionGraph:
                 number = (rng.randint(int(minimum), int(maximum)) if mode == "integer" else
                           rng.uniform(minimum, maximum) if mode == "float" else rng.random())
                 result = (number, float(number), round(number))
-            elif kind == IMAGE_NODE:
-                p = raw["image_path"]
-                count, index = raw["image_count"], raw["current_index"]
-                result = (p, Path(p).stem, count, (index + 1) / count, index)
             else:
-                raise ValueError(f"Unsupported prompt-selection node: {kind}. Use constants or supported text/seed nodes.")
+                result = self.queued_outputs(node_id, node) if self.queued_outputs else None
+                if result is None:
+                    raise PlanningError(
+                        f"Unsupported prompt-selection node: {kind}. Use a constant or a node that resolves its outputs when queued."
+                    )
             self.cache[node_id] = result
             self.visiting.remove(node_id)
         return self.cache[node_id][slot]
 
 
 class Planner:
-    def __init__(self, scan_images):
-        self.scan_images = scan_images
-        self.snapshots = {}
+    def __init__(self, queued_outputs):
+        self.queued_outputs = queued_outputs
 
-    def prepare(self, graph, batch_key, live_paths):
+    def prepare(self, graph, client_id):
         graph = copy.deepcopy(graph)
         targets = [key for key, node in graph.items() if node.get("class_type") == PROMPT_NODE]
         if not targets:
@@ -100,29 +88,13 @@ class Planner:
         target = graph[targets[0]]
         # Requeued API prompts must get fresh tokens and new requests.
         target["inputs"].pop("request_json", None)
-        path_link = target["inputs"]["image_path"]
-        if isinstance(path_link, list):
-            queue_id, slot = str(path_link[0]), path_link[1]
-            source = graph[queue_id]
-            if slot != 0 or source["class_type"] not in ("FolderBatch Image Queue", IMAGE_NODE):
-                raise ValueError("Connect FolderBatch Image Queue.image_path directly to the prefetch node.")
-            if source["class_type"] == "FolderBatch Image Queue":
-                settings = source["inputs"]
-                signature = json.dumps([batch_key, {k: settings.get(k) for k in
-                    ("folder", "extension", "sort_by", "order_by", "seed", "image_limit")}], sort_keys=True)
-                snapshot = self.snapshots.get(signature)
-                if snapshot is None or not set(snapshot).intersection(live_paths):
-                    snapshot = image_files(settings, self.scan_images)
-                    self.snapshots[signature] = snapshot
-                if not snapshot:
-                    raise ValueError("No images match the selected folder and extensions.")
-                index = max(0, min(int(settings.get("start_at", 0)), len(snapshot) - 1))
-                graph[queue_id] = {"class_type": IMAGE_NODE, "inputs": {
-                    "image_path": snapshot[index], "image_count": len(snapshot), "current_index": index,
-                    "image_fingerprint": json.dumps(fingerprint(snapshot[index]))}}
-        resolver = SelectionGraph(graph)
+        resolver = SelectionGraph(
+            graph, lambda node_id, node: self.queued_outputs(node, client_id=client_id, node_id=node_id)
+        )
         inputs = target["inputs"]
         request = {key: resolver.value(value) for key, value in inputs.items()}
+        if not isinstance(request["image_path"], str) or not request["image_path"].strip():
+            raise PlanningError("The queued job has no image path. Check the selected image source.")
         path = os.path.abspath(request["image_path"])
         request.update(token=uuid.uuid4().hex, image_path=path, image_fingerprint=fingerprint(path))
         # Freeze CPU selection as well as the image. The remaining scenario graph can
@@ -131,8 +103,6 @@ class Planner:
             if key in inputs and key != "image_path":
                 inputs[key] = value
         inputs["request_json"] = json.dumps(request)
-        active = set(live_paths) | {path}
-        self.snapshots = {k: v for k, v in self.snapshots.items() if set(v).intersection(active)}
         return graph
 
 

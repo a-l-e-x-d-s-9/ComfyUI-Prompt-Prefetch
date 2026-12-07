@@ -1,6 +1,6 @@
 import json
+import os
 from pathlib import Path
-import sys
 import time
 
 from aiohttp import web
@@ -8,23 +8,21 @@ import comfy.model_management
 import nodes as comfy_nodes
 from server import PromptServer
 
-from .planning import IMAGE_NODE, PROMPT_NODE, Planner, fingerprint, request_from_graph
+from .planning import PROMPT_NODE, Planner, PlanningError, fingerprint
 from .provider import generate
 from .worker import PrefetchWorker
 
 
-def scan_folderbatch_images(folder, extension, sort_by, order_by, seed):
-    # Resolve the registered node when a prompt arrives, after custom node loading.
-    queue_node = comfy_nodes.NODE_CLASS_MAPPINGS.get("FolderBatch Image Queue")
-    folderbatch = sys.modules.get(queue_node.__module__) if queue_node else None
-    scan_images = getattr(folderbatch, "get_files", None)
-    if scan_images is None:
-        raise ValueError("Install or update ComfyUI-FolderBatch to use its Image Queue with Prompt Prefetch.")
-    return scan_images(folder, extension, sort_by, order_by, seed)
+def resolve_queued_outputs(node, *, client_id, node_id):
+    node_class = comfy_nodes.NODE_CLASS_MAPPINGS.get(node["class_type"])
+    prepare = getattr(node_class, "PREPARE_QUEUED_OUTPUTS", None)
+    if prepare is None:
+        return None
+    return prepare(node, client_id=client_id, node_id=node_id)
 
 
 server = PromptServer.instance
-planner = Planner(scan_folderbatch_images)
+planner = Planner(resolve_queued_outputs)
 worker = PrefetchWorker(server.prompt_queue.get_current_queue_volatile, generate)
 
 
@@ -32,18 +30,17 @@ def prepare_prompt(data):
     graph = data.get("prompt", {})
     if not any(node.get("class_type") == PROMPT_NODE for node in graph.values()):
         return data
-    running, queued = server.prompt_queue.get_current_queue_volatile()
-    live_paths = {r["image_path"] for item in running + queued if (r := request_from_graph(item[2]))}
     try:
-        data["prompt"] = planner.prepare(graph, data.get("client_id", "api"), live_paths)
-    except (ValueError, KeyError, TypeError, OSError):
+        data["prompt"] = planner.prepare(graph, str(data.get("client_id", "api")))
+    except (ValueError, KeyError, IndexError, TypeError, OSError) as exc:
         # on_prompt_handler exceptions are swallowed by ComfyUI. Make preparation
         # failures explicit in the opted-in node instead of running a wrong image.
+        message = (str(exc) if isinstance(exc, PlanningError) else
+                   "Could not resolve the queued image or prompt. Use a readable image path "
+                   "and inputs that are available when the job is queued.")
         for node in graph.values():
             if node.get("class_type") == PROMPT_NODE:
-                node["inputs"]["request_json"] = json.dumps({"error":
-                    "Could not resolve the queued image or prompt. Connect FolderBatch.image_path directly, "
-                    "set a readable image folder, and use supported text/seed selection nodes."})
+                node["inputs"]["request_json"] = json.dumps({"error": message})
     return data
 
 
@@ -83,18 +80,26 @@ class NBPromptPrefetch:
     def IS_CHANGED(cls, **kwargs):
         return float("nan")
 
-    def get_prompt(self, request_json="", **kwargs):
+    def get_prompt(self, image_path, request_json="", **kwargs):
         if not request_json:
             raise RuntimeError("Queue this workflow through ComfyUI's /prompt endpoint to enable prefetch.")
         request = json.loads(request_json)
         if "error" in request:
             raise RuntimeError(request["error"])
+        if os.path.abspath(image_path) != request["image_path"]:
+            raise RuntimeError("The image path changed after submission. Queue this job again.")
         result = worker.wait(request["token"], comfy.model_management.throw_exception_if_processing_interrupted)
+        try:
+            image_changed = fingerprint(request["image_path"]) != request["image_fingerprint"]
+        except OSError:
+            image_changed = True
+        if image_changed:
+            raise RuntimeError("Queued image changed. Queue this job again.")
         return (result["response"], result.get("thinking", ""), True, "ready")
 
 
 class NBResolvedImageQueue:
-    """Internal replacement after enqueueing; retains FolderBatch UI events."""
+    """Allow replay of jobs saved by earlier versions of Prompt Prefetch."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -108,11 +113,18 @@ class NBResolvedImageQueue:
     FUNCTION = "run"
     CATEGORY = "Prompt Prefetch/Internal"
 
-    def run(self, image_path, image_count, current_index, image_fingerprint=""):
+    @classmethod
+    def PREPARE_QUEUED_OUTPUTS(cls, node, *, client_id, node_id):
+        return cls.outputs(**node["inputs"])
+
+    @staticmethod
+    def outputs(image_path, image_count, current_index, image_fingerprint=""):
         if image_fingerprint and fingerprint(image_path) != json.loads(image_fingerprint):
-            raise RuntimeError("Queued image changed. Queue this job again.")
-        return {"result": (image_path, Path(image_path).stem, image_count,
-                           (current_index + 1) / image_count, current_index),
+            raise PlanningError("Queued image changed. Queue this job again.")
+        return (image_path, Path(image_path).stem, image_count, (current_index + 1) / image_count, current_index)
+
+    def run(self, image_path, image_count, current_index, image_fingerprint=""):
+        return {"result": self.outputs(image_path, image_count, current_index, image_fingerprint),
                 "ui": {"image_count": (image_count,), "queue_count": (image_count,),
                        "start_at": (current_index,)}}
 
@@ -143,7 +155,7 @@ class NBPrefetchTestRender:
         return {"ui": {"text": [prompt], "render_started": [start], "render_finished": [time.time()]}}
 
 
-NODE_CLASS_MAPPINGS = {PROMPT_NODE: NBPromptPrefetch, IMAGE_NODE: NBResolvedImageQueue,
+NODE_CLASS_MAPPINGS = {PROMPT_NODE: NBPromptPrefetch, "NBResolvedImageQueue": NBResolvedImageQueue,
                        "NBPrefetchTestRender": NBPrefetchTestRender}
-NODE_DISPLAY_NAME_MAPPINGS = {PROMPT_NODE: "Prefetched LLM Prompt", IMAGE_NODE: "Queued Image Snapshot (internal)",
+NODE_DISPLAY_NAME_MAPPINGS = {PROMPT_NODE: "Prefetched LLM Prompt", "NBResolvedImageQueue": "Queued Image Snapshot (internal)",
                                "NBPrefetchTestRender": "Prefetch Test Render (no GPU)"}

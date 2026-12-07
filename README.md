@@ -65,31 +65,31 @@ The example's image folder and cached previews have been cleared for sharing.
 Its existing video models and other custom nodes still need to be installed, as
 with the source workflow. It additionally requires this package and FolderBatch.
 
-FolderBatch's `queue_all` remains supported. Queued image choices are resolved at
-submission time using a shared file-list snapshot, including seeded Random
-ordering. Each API job stores an exact image path, fingerprint, selected scenario,
-settings and fresh request token. Both the renderer and background worker use
-that selection. Files added during a batch are picked up on a new batch after the
-queue drains. Changing an already selected image invalidates its prompt request.
+FolderBatch's `queue_all` submits each job with the image selection made by
+FolderBatch. Each API job stores the exact image path, fingerprint, selected
+scenario, settings and a fresh request token. Both the renderer and background
+worker use that selection. Changing an already selected image invalidates its
+prompt request.
 
 The worker only examines the actual first pending job. It does not predict jobs
 that have not been queued or jump over an unrelated workflow. At least one future
 video job must be pending to obtain overlap. The first job waits for its prompt;
 later jobs wait only if their request has not finished.
 
-For another workflow, connect `FolderBatch Image Queue.image_path` directly to
-`Prefetched LLM Prompt.image_path`, and send `response` to the video prompt input.
+For another workflow, provide an image path directly or connect an image source
+that resolves its path when queued, such as **FolderBatch Image Queue** with
+static folder and sorting inputs. Send `response` to the video prompt input.
 The connection can pass through a ComfyUI subgraph input. Frontend Set/Get nodes
-are supported when they serialize to the original direct connection. At enqueue
-time only constants, WAS Seed/Random Number nodes, Primitive value nodes,
-Comfyroll 4-way text switches and simple text/display nodes may supply prompt
-settings. GPU-derived captions and arbitrary Python nodes are deliberately not
-executed ahead of time.
+are supported when they serialize to the original connection. Prompt settings can
+come from constants, WAS Seed/Random Number nodes, Primitive value nodes,
+Comfyroll 4-way text switches and simple text/display nodes.
 
-The backend substitutes an internal **Queued Image Snapshot** node for the opted-in
-FolderBatch node. It retains FolderBatch's output slots and queue progress events;
-the editable UI keeps its original FolderBatch node. No ComfyUI core or installed
-node pack is patched. Workflows without the prefetch node are left alone.
+A custom image source can expose a class method
+`PREPARE_QUEUED_OUTPUTS(node, *, client_id, node_id)`. It returns output values in
+socket order or `None` when the values require execution. The producer owns the
+selected values and can store them on its submitted node so normal execution
+uses the same values. Submission handlers run in registration order. A producer
+should reuse the selection it already prepared for a submission.
 
 ## Testing without video generation
 

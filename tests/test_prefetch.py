@@ -124,33 +124,30 @@ class WorkerTests(unittest.TestCase):
 
 class PlannerTests(unittest.TestCase):
     def setUp(self):
-        self.scan_images = Mock()
-        self.planner = planning.Planner(self.scan_images)
+        self.queued_outputs = Mock(return_value=None)
+        self.planner = planning.Planner(self.queued_outputs)
 
-    def test_snapshot_random_order_and_no_stale_prompt_reuse(self):
+    def test_uses_queued_outputs_from_any_image_source_and_creates_fresh_tokens(self):
         with tempfile.TemporaryDirectory() as folder:
-            paths = [Path(folder, name) for name in (".v02/b.jpg", ".v02/a.png", ".v03/d.png", ".v03/c.png")]
+            paths = [Path(folder, name) for name in ("first.jpg", "second.jpg")]
             for path in paths:
-                path.parent.mkdir(exist_ok=True)
                 path.write_bytes(b"image")
-            self.scan_images.return_value = [str(path) for path in paths]
-            settings = {"folder": folder, "extension": "*.png;*.jpg", "start_at": 0,
-                        "sort_by": "Random", "order_by": "Z-A", "seed": 3, "image_limit": 3}
-            graph = {"q": {"class_type": "FolderBatch Image Queue", "inputs": settings},
+            self.queued_outputs.side_effect = [("first", str(paths[0])), ("second", str(paths[1]))]
+            graph = {"q": {"class_type": "Custom Image Source", "inputs": {}},
                      "p": {"class_type": planning.PROMPT_NODE,
-                           "inputs": {"image_path": ["q", 0], "user_input": "scenario", "seed": 42}}}
-            first = self.planner.prepare(graph, "client", set())
+                           "inputs": {"image_path": ["q", 1], "user_input": ["q", 0], "seed": 42}}}
+            first = self.planner.prepare(graph, "client")
             request = planning.request_from_graph(first)
             self.assertEqual(request["image_path"], str(paths[0]))
-            self.scan_images.return_value = [str(path) for path in paths[2:]]
-            graph["q"]["inputs"]["start_at"] = 1
-            second = self.planner.prepare(graph, "client", {request["image_path"]})
+            self.assertEqual(request["user_input"], "first")
+            second = self.planner.prepare(first, "client")
             second_request = planning.request_from_graph(second)
             self.assertNotEqual(request["token"], second_request["token"])
             self.assertEqual(second_request["image_path"], str(paths[1]))
-            self.assertEqual(second["q"]["inputs"]["image_count"], 3)
-            self.assertEqual(second["p"]["inputs"]["image_path"], ["q", 0])
-            self.scan_images.assert_called_once_with(folder, "*.png;*.jpg", "Random", "Z-A", 3)
+            self.assertEqual(second["q"], graph["q"])
+            self.assertEqual(second["p"]["inputs"]["image_path"], ["q", 1])
+            self.assertEqual(self.queued_outputs.call_count, 2)
+            self.queued_outputs.assert_called_with(graph["q"], client_id="client", node_id="q")
 
     def test_only_selected_scenario_is_resolved_without_global_rng_changes(self):
         import random
