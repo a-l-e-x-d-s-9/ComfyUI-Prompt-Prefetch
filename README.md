@@ -1,5 +1,9 @@
 # ComfyUI Prompt Prefetch
 
+**Manager package** `comfyui-prompt-prefetch` · [License (MIT)](LICENSE)
+
+Configure the provider locally. The bundled queue examples use [AlexDS9 FolderBatch](https://github.com/a-l-e-x-d-s-9/ComfyUI-FolderBatch). Remote providers receive selected images and may charge per request.
+
 Generate a vision LLM prompt for the next queued image while the current video
 renders. A background CPU/network thread makes the API request independently of
 ComfyUI's single workflow execution queue. No second ComfyUI instance or worker
@@ -55,7 +59,7 @@ and configure its endpoint separately; credentials are never part of Git.
 
 Load
 [`examples/Automatic_MiniMax_H3_custom_prompt_not_blocking.json`](examples/Automatic_MiniMax_H3_custom_prompt_not_blocking.json).
-Set the **FolderBatch Image Queue** image folder and desired `start_at`. Configure
+Set the **AlexDS9 FolderBatch Image Queue** image folder and desired `start_at`. Configure
 the **Prefetched LLM Prompt** node inside the prompt subgraph with a server profile
 and model. The supplied workflow preserves the original scenario switches,
 system prompt, common style prefix, sampling and caption-saving paths. Its LLM
@@ -63,7 +67,7 @@ node is replaced; video generation is enabled in this workflow.
 
 The example's image folder and cached previews have been cleared for sharing.
 Its existing video models and other custom nodes still need to be installed, as
-with the source workflow. It additionally requires this package and FolderBatch.
+with the source workflow. It additionally requires this package and [AlexDS9 FolderBatch](https://github.com/a-l-e-x-d-s-9/ComfyUI-FolderBatch).
 
 FolderBatch's `queue_all` submits each job with the image selection made by
 FolderBatch. Each API job stores the exact image path, fingerprint, selected
@@ -77,7 +81,7 @@ video job must be pending to obtain overlap. The first job waits for its prompt;
 later jobs wait only if their request has not finished.
 
 For another workflow, provide an image path directly or connect an image source
-that resolves its path when queued, such as **FolderBatch Image Queue** with
+that resolves its path when queued, such as **AlexDS9 FolderBatch Image Queue** with
 static folder and sorting inputs. Send `response` to the video prompt input.
 The connection can pass through a ComfyUI subgraph input. Frontend Set/Get nodes
 are supported when they serialize to the original connection. Prompt settings can

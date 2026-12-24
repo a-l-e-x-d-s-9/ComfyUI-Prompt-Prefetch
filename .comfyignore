@@ -1,0 +1,14 @@
+.github/
+.gitignore
+.comfyignore
+tests/
+__pycache__/
+*.pyc
+private/
+.runtime/
+config.local.json
+.env*
+*.log
+TEST_REPORT.json
+TEST_RESULTS.md
+SOURCE_RELEASE_RESULTS.md

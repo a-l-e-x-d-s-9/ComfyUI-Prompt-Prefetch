@@ -1,0 +1,31 @@
+name: Publish to Comfy Registry
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: comfy-registry
+jobs:
+  publish:
+    if: github.repository == 'a-l-e-x-d-s-9/ComfyUI-Prompt-Prefetch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install comfy-cli==1.33.0
+      - run: comfy --skip-prompt --no-enable-telemetry node validate
+      - name: Publish the matching version
+        env:
+          REGISTRY_TOKEN: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
+        run: |
+          test -n "$REGISTRY_TOKEN"
+          if [ "$GITHUB_EVENT_NAME" = release ]; then
+            version=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+            test "$GITHUB_REF_NAME" = "v$version"
+          fi
+          comfy --skip-prompt --no-enable-telemetry node publish --token "$REGISTRY_TOKEN"

@@ -1700,7 +1700,7 @@
     },
     {
       "id": 160,
-      "type": "FolderBatch Image Queue",
+      "type": "AlexDS9 FolderBatch Image Queue",
       "pos": [
         -3765.186362225934,
         5835.103612092014
@@ -1751,14 +1751,13 @@
         }
       ],
       "properties": {
-        "aux_id": "aiai-r/ComfyUI-FolderBatch",
-        "ver": "c3996145b17afbdca028647dcd76d4c4c91f7249",
-        "Node name for S&R": "FolderBatch Image Queue",
+        "Node name for S&R": "AlexDS9 FolderBatch Image Queue",
         "ue_properties": {
           "widget_ue_connectable": {},
           "input_ue_unconnectable": {},
           "version": "7.8"
-        }
+        },
+        "cnr_id": "alexds9-folderbatch"
       },
       "widgets_values": [
         "",
@@ -1861,7 +1860,7 @@
     },
     {
       "id": 163,
-      "type": "FolderBatch Load Image",
+      "type": "AlexDS9 FolderBatch Load Image",
       "pos": [
         -2952.371760754146,
         5740.8972825913115
@@ -1896,14 +1895,13 @@
         }
       ],
       "properties": {
-        "aux_id": "a-l-e-x-d-s-9/ComfyUI-FolderBatch",
-        "ver": "6d4d1b3655e9f2ac441cfe6f68ffd95d6d3b7098",
-        "Node name for S&R": "FolderBatch Load Image",
+        "Node name for S&R": "AlexDS9 FolderBatch Load Image",
         "ue_properties": {
           "widget_ue_connectable": {},
           "input_ue_unconnectable": {},
           "version": "7.8"
-        }
+        },
+        "cnr_id": "alexds9-folderbatch"
       }
     },
     {
@@ -4660,7 +4658,7 @@
     },
     {
       "id": 321,
-      "type": "FolderBatch Load Text",
+      "type": "AlexDS9 FolderBatch Load Text",
       "pos": [
         -1427.8147930436098,
         6861.966347393813
@@ -4695,14 +4693,13 @@
         }
       ],
       "properties": {
-        "aux_id": "a-l-e-x-d-s-9/ComfyUI-FolderBatch",
-        "ver": "056ae063cb8a1a388d02332b3544fcf232e7c3cc",
-        "Node name for S&R": "FolderBatch Load Text",
+        "Node name for S&R": "AlexDS9 FolderBatch Load Text",
         "ue_properties": {
           "widget_ue_connectable": {},
           "input_ue_unconnectable": {},
           "version": "7.8"
-        }
+        },
+        "cnr_id": "alexds9-folderbatch"
       },
       "widgets_values": [
         false

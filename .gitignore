@@ -10,3 +10,4 @@ private/
 !.env.example
 *.pem
 *.key
+/node.zip

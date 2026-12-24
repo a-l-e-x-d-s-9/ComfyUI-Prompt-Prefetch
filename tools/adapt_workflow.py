@@ -26,7 +26,7 @@ def adapt(workflow):
     llm = next(n for n in subgraph["nodes"] if n["type"] == "MNeMiC_LLMAPI")
     settings = llm["widgets_values_named"]
     root = next(n for n in workflow["nodes"] if n["type"] == subgraph["id"])
-    queue = next(n for n in workflow["nodes"] if n["type"] == "FolderBatch Image Queue")
+    queue = next(n for n in workflow["nodes"] if n["type"] in ("FolderBatch Image Queue", "AlexDS9 FolderBatch Image Queue"))
     path_slot = len(subgraph["inputs"])
     internal_id = max(link["id"] for link in subgraph["links"]) + 1
     external_id = max(link[0] for link in workflow["links"]) + 1

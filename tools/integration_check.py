@@ -44,7 +44,7 @@ def main():
     count = 2 if args.real else args.jobs
     for index in range(count):
         prompt = {
-            "q": {"class_type": "FolderBatch Image Queue", "inputs": {
+            "q": {"class_type": "AlexDS9 FolderBatch Image Queue", "inputs": {
                 "folder": str(folder), "extension": "*.png", "start_at": index,
                 "auto_queue": False, "queue_all": False, "sort_by": "Name", "order_by": "A-Z",
                 "seed": 1, "image_limit": 0}},

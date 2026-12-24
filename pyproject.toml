@@ -1,13 +1,19 @@
 [project]
 name = "comfyui-prompt-prefetch"
-version = "0.1.0"
-description = "Generate a vision prompt for the next queued image while ComfyUI renders the current video."
+version = "0.2.0"
+description = "Prepare the next queued image prompt with a vision API while ComfyUI renders the current video."
+readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["Pillow>=9"]
-license = { text = "MIT" }
+authors = [{ name = "alexds9" }]
+license = { file = "LICENSE" }
+dependencies = ["Pillow>=9", "aiohttp"]
 
 [project.urls]
 Repository = "https://github.com/a-l-e-x-d-s-9/ComfyUI-Prompt-Prefetch"
+
+[tool.comfy]
+PublisherId = "alexds9"
+DisplayName = "Prompt Prefetch"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -6,7 +6,7 @@
   "nodes": [
     {
       "id": 160,
-      "type": "FolderBatch Image Queue",
+      "type": "AlexDS9 FolderBatch Image Queue",
       "pos": [
         0,
         0
@@ -50,14 +50,13 @@
         }
       ],
       "properties": {
-        "aux_id": "aiai-r/ComfyUI-FolderBatch",
-        "ver": "c3996145b17afbdca028647dcd76d4c4c91f7249",
-        "Node name for S&R": "FolderBatch Image Queue",
+        "Node name for S&R": "AlexDS9 FolderBatch Image Queue",
         "ue_properties": {
           "widget_ue_connectable": {},
           "input_ue_unconnectable": {},
           "version": "7.8"
-        }
+        },
+        "cnr_id": "alexds9-folderbatch"
       },
       "widgets_values": [
         "",
@@ -160,7 +159,7 @@
     },
     {
       "id": 163,
-      "type": "FolderBatch Load Image",
+      "type": "AlexDS9 FolderBatch Load Image",
       "pos": [
         520,
         0
@@ -195,14 +194,13 @@
         }
       ],
       "properties": {
-        "aux_id": "a-l-e-x-d-s-9/ComfyUI-FolderBatch",
-        "ver": "6d4d1b3655e9f2ac441cfe6f68ffd95d6d3b7098",
-        "Node name for S&R": "FolderBatch Load Image",
+        "Node name for S&R": "AlexDS9 FolderBatch Load Image",
         "ue_properties": {
           "widget_ue_connectable": {},
           "input_ue_unconnectable": {},
           "version": "7.8"
-        }
+        },
+        "cnr_id": "alexds9-folderbatch"
       }
     },
     {
