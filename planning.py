@@ -14,6 +14,22 @@ class PlanningError(ValueError):
     """An actionable preparation error safe to show in execution history."""
 
 
+def reachable_nodes(graph, outputs=None):
+    if outputs is None:
+        return set(graph)
+    reachable = set()
+    pending = list(outputs)
+    while pending:
+        key = str(pending.pop())
+        if key in reachable or key not in graph:
+            continue
+        reachable.add(key)
+        for value in graph[key].get("inputs", {}).values():
+            if isinstance(value, list) and len(value) == 2 and str(value[0]) in graph:
+                pending.append(str(value[0]))
+    return reachable
+
+
 def fingerprint(path):
     stat = Path(path).stat()
     return [stat.st_size, stat.st_mtime_ns]
@@ -34,7 +50,7 @@ class SelectionGraph:
         node_id, slot = str(value[0]), value[1]
         if node_id not in self.cache:
             if node_id in self.visiting:
-                raise ValueError("Cycle in prompt selection graph.")
+                raise PlanningError("Cycle in prompt selection graph.")
             self.visiting.add(node_id)
             node = self.graph[node_id]
             kind, raw = node["class_type"], node["inputs"]
@@ -54,7 +70,7 @@ class SelectionGraph:
             elif kind in ("Seed (rgthree)", "RandomNoise"):
                 seed = int(self.value(raw.get("seed", raw.get("noise_seed", 0))))
                 if seed < 0:
-                    raise ValueError("Use a fixed or frontend-randomized seed for prefetch.")
+                    raise PlanningError("Use a fixed or frontend-randomized seed for prefetch.")
                 result = (seed,)
             elif kind == "Random Number":
                 rng = random.Random(self.value(raw["seed"]))
@@ -78,13 +94,15 @@ class Planner:
     def __init__(self, queued_outputs):
         self.queued_outputs = queued_outputs
 
-    def prepare(self, graph, client_id):
+    def prepare(self, graph, client_id, outputs=None):
         graph = copy.deepcopy(graph)
-        targets = [key for key, node in graph.items() if node.get("class_type") == PROMPT_NODE]
+        reachable = reachable_nodes(graph, outputs)
+        targets = [key for key, node in graph.items()
+                   if key in reachable and node.get("class_type") == PROMPT_NODE]
         if not targets:
             return graph
         if len(targets) != 1:
-            raise ValueError("Use one Prefetched LLM Prompt node per queued workflow.")
+            raise PlanningError("Multiple connected Prefetched LLM Prompt nodes would execute. Keep one connected prefetch node per queued workflow.")
         target = graph[targets[0]]
         # Requeued API prompts must get fresh tokens and new requests.
         target["inputs"].pop("request_json", None)
@@ -107,16 +125,7 @@ class Planner:
 
 
 def request_from_graph(graph, outputs=None):
-    reachable = set(graph) if outputs is None else set()
-    pending = list(outputs or [])
-    while pending:
-        key = str(pending.pop())
-        if key in reachable or key not in graph:
-            continue
-        reachable.add(key)
-        for value in graph[key].get("inputs", {}).values():
-            if isinstance(value, list) and len(value) == 2 and str(value[0]) in graph:
-                pending.append(str(value[0]))
+    reachable = reachable_nodes(graph, outputs)
     for key in reachable:
         node = graph[key]
         if node.get("class_type") == PROMPT_NODE:

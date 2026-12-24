@@ -127,6 +127,50 @@ class PlannerTests(unittest.TestCase):
         self.queued_outputs = Mock(return_value=None)
         self.planner = planning.Planner(self.queued_outputs)
 
+    def test_disconnected_incomplete_prefetch_node_is_ignored(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "image.png")
+            path.write_bytes(b"image")
+            graph = {
+                "p": {"class_type": planning.PROMPT_NODE,
+                      "inputs": {"image_path": str(path), "user_input": "selected scenario"}},
+                "unused": {"class_type": planning.PROMPT_NODE, "inputs": {}},
+                "render": {"class_type": "NBPrefetchTestRender", "inputs": {"prompt": ["p", 0]}},
+            }
+            result = self.planner.prepare(graph, "client", ["render"])
+            request = planning.request_from_graph(result, ["render"])
+            self.assertEqual(request["image_path"], str(path))
+            self.assertEqual(request["user_input"], "selected scenario")
+            self.assertEqual(result["unused"], graph["unused"])
+            self.assertNotIn("request_json", graph["p"]["inputs"])
+            self.queued_outputs.assert_not_called()
+
+    def test_two_connected_prefetch_nodes_report_actual_problem(self):
+        graph = {"a": {"class_type": planning.PROMPT_NODE, "inputs": {}},
+                 "b": {"class_type": planning.PROMPT_NODE, "inputs": {}},
+                 "render": {"class_type": "Output", "inputs": {"a": ["a", 0], "b": ["b", 0]}}}
+        with self.assertRaisesRegex(planning.PlanningError, "Multiple connected"):
+            self.planner.prepare(graph, "client", ["render"])
+
+    def test_unused_prefetch_nodes_do_not_prepare_requests(self):
+        graph = {"p": {"class_type": planning.PROMPT_NODE, "inputs": {}},
+                 "other": {"class_type": "Output", "inputs": {}}}
+        for outputs in (["other"], []):
+            with self.subTest(outputs=outputs):
+                self.assertEqual(self.planner.prepare(graph, "client", outputs), graph)
+
+    def test_partial_execution_ignores_other_connected_prompt_branch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, "image.png")
+            path.write_bytes(b"image")
+            graph = {"p": {"class_type": planning.PROMPT_NODE, "inputs": {"image_path": str(path)}},
+                     "other_prompt": {"class_type": planning.PROMPT_NODE, "inputs": {}},
+                     "render": {"class_type": "Output", "inputs": {"prompt": ["p", 0]}},
+                     "other_output": {"class_type": "Output", "inputs": {"prompt": ["other_prompt", 0]}}}
+            result = self.planner.prepare(graph, "client", ["render"])
+            self.assertIsNotNone(planning.request_from_graph(result, ["render"]))
+            self.assertNotIn("request_json", result["other_prompt"]["inputs"])
+
     def test_uses_queued_outputs_from_any_image_source_and_creates_fresh_tokens(self):
         with tempfile.TemporaryDirectory() as folder:
             paths = [Path(folder, name) for name in ("first.jpg", "second.jpg")]

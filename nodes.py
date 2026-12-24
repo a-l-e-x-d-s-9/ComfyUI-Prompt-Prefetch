@@ -30,8 +30,12 @@ def prepare_prompt(data):
     graph = data.get("prompt", {})
     if not any(node.get("class_type") == PROMPT_NODE for node in graph.values()):
         return data
+    partial = data.get("partial_execution_targets")
+    outputs = [key for key, node in graph.items()
+               if getattr(comfy_nodes.NODE_CLASS_MAPPINGS.get(node.get("class_type")), "OUTPUT_NODE", False)
+               and (partial is None or key in partial)]
     try:
-        data["prompt"] = planner.prepare(graph, str(data.get("client_id", "api")))
+        data["prompt"] = planner.prepare(graph, str(data.get("client_id", "api")), outputs)
     except (ValueError, KeyError, IndexError, TypeError, OSError) as exc:
         # on_prompt_handler exceptions are swallowed by ComfyUI. Make preparation
         # failures explicit in the opted-in node instead of running a wrong image.
